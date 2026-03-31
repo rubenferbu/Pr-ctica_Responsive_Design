@@ -1,0 +1,83 @@
+/* Estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #000000;
+    color: #9ad79b;    /* Altura mínima para permitir el scroll y ver el header fijo en acción */
+    min-height: 150vh;
+}
+
+/* 1. HEADER FIJO: Se mantiene arriba y tapa el contenido al hacer scroll */
+header {
+    border: 1px dashed #9ad79b;
+    padding: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #000000;    /* Importante para que el contenido pase 'detrás' */
+    z-index: 1000;    /* Asegura que esté por encima de todo */
+}
+
+/* 2. CONTENEDOR PRINCIPAL: Empujado hacia abajo por el header fijo */
+main {
+    position: relative;
+    margin-top: 100px;    /* Suficiente espacio para no quedar oculto bajo el header */
+    padding: 20px;
+}
+
+.content {
+    position: relative;
+    padding-block-end: 25px;
+    border: 1px dashed #9ad79b;
+    padding: 20px;
+}
+aside{
+   text-align: center;
+}
+/* 3. SIDEBAR: Posicionada a la derecha del contenido inicial */
+.sidebar {
+    position: relative;
+    float: inline-end;    /* Flotación a la derecha del contenedor main */
+    right: 20px;
+    top: 25px;    /* Se alinea al inicio del contenedor main */
+    border: 1px dashed #9ad79b;
+    padding: 15px;
+    width: 160px;
+    margin-block-end: 60px;    /* Separación del contenido siguiente */
+}
+.sidebar ul {
+  list-style: none;
+  padding-left: 5px;
+}
+
+.sidebar li::before {
+  content: "• "; /* Añade el punto verde de la imagen */
+}
+
+/* 4. SECCIÓN CARACTERÍSTICAS: Flujo normal con separación */
+.features {
+    border: 1px dashed #9ad79b;
+    margin: 40px 20px;    /* Separación del sidebar */
+    padding: 40px;
+    text-align: center;    /* Evita que el sidebar absolute se encime si el contenido de arriba es poco */
+    clear: both;
+}
+
+.feature {
+    margin-bottom: 30px;
+}
+
+/* 5. FOOTER: Pegado al fondo del documento */
+footer {
+    position: relative;
+    margin: 20px;
+    padding: 20px;
+    text-align: center;
+    border: 1px dashed #9ad79b;
+}
